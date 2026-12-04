@@ -2,11 +2,14 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:pubmed_catalog/common/navigation/app_router.dart';
 import 'package:pubmed_catalog/common/widgets/app_scaffold.dart';
 import 'package:pubmed_catalog/common/widgets/load_error_view.dart';
 import 'package:pubmed_catalog/features/article/presentation/bloc/list/article_list_cubit.dart';
 import 'package:pubmed_catalog/features/article/presentation/bloc/list/article_list_state.dart';
 import 'package:pubmed_catalog/features/article/presentation/view/widgets/article_card.dart';
+import 'package:pubmed_catalog/features/article/presentation/view/widgets/cache_banner.dart';
 import 'package:pubmed_catalog/features/article/presentation/view/widgets/nothing_found.dart';
 import 'package:pubmed_catalog/features/article/presentation/view/widgets/search_field.dart';
 import 'package:pubmed_catalog/l10n/app_localizations.dart';
@@ -21,6 +24,13 @@ class ArticleListScreen extends StatelessWidget {
     final cubit = context.read<ArticleListCubit>();
 
     return AppScaffold(
+      actions: [
+        IconButton(
+          onPressed: () => context.push(AppRoutes.favorites),
+          tooltip: AppLocalizations.of(context).actionOpenFavorites,
+          icon: const Icon(Icons.star),
+        ),
+      ],
       body: LayoutBuilder(
         builder: (context, constraints) {
           final side = math.max(
@@ -36,6 +46,12 @@ class ArticleListScreen extends StatelessWidget {
                   initialQuery: cubit.state.query,
                   onChanged: cubit.search,
                 ),
+              ),
+              BlocSelector<ArticleListCubit, ArticleListState, bool>(
+                selector: (state) =>
+                    state is ArticleListLoaded && state.fromCache,
+                builder: (context, fromCache) =>
+                    fromCache ? const CacheBanner() : const SizedBox.shrink(),
               ),
               Expanded(
                 child: BlocBuilder<ArticleListCubit, ArticleListState>(
@@ -142,7 +158,12 @@ class _ArticleListState extends State<_ArticleList> {
             separatorBuilder: (_, _) => const SizedBox(height: 12),
             itemBuilder: (context, index) {
               if (index < state.articles.length) {
-                return ArticleCard(article: state.articles[index]);
+                final article = state.articles[index];
+
+                return ArticleCard(
+                  article: article,
+                  onTap: () => context.go(AppRoutes.detail(article.pmid)),
+                );
               }
 
               return _PaginationFooter(state: state);

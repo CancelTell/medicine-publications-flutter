@@ -1,7 +1,8 @@
 import 'package:pubmed_catalog/features/article/domain/article_model.dart';
+import 'package:pubmed_catalog/features/article/domain/article_page_model.dart';
 
 abstract interface class IArticleRepository {
-  Future<List<ArticleModel>> getArticles({int offset = 0, int limit = 20});
+  Future<ArticlePageModel> getArticles({int offset = 0, int limit = 20});
 
   Future<ArticleModel?> getArticle(int pmid);
 

@@ -9,19 +9,22 @@ import 'package:pubmed_catalog/features/article/presentation/view/widgets/type_c
 import 'package:pubmed_catalog/l10n/app_localizations.dart';
 
 class ArticleCard extends StatelessWidget {
-  const ArticleCard({super.key, required this.article});
+  const ArticleCard({super.key, required this.article, this.onTap});
 
   final ArticleModel article;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
+
     final secondary = theme.textTheme.bodySmall?.copyWith(
       color: theme.colorScheme.onSurfaceVariant,
     );
+
     return CardSurface(
-      onTap: () => context.push(AppRoutes.detail(article.pmid)),
+      onTap: onTap ?? () => context.push(AppRoutes.detail(article.pmid)),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

@@ -18,12 +18,14 @@ final class ArticleListLoaded extends ArticleListState {
     required this.hasMore,
     this.isLoadingMore = false,
     this.loadMoreError,
+    this.fromCache = false,
   });
 
   final List<ArticleModel> articles;
   final bool hasMore;
   final bool isLoadingMore;
   final LoadException? loadMoreError;
+  final bool fromCache;
 }
 
 final class ArticleListNotFound extends ArticleListState {

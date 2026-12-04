@@ -28,5 +28,17 @@
   "errorTimeout": "The server did not respond in time. Please try again.",
   "errorNotFound": "The requested resource was not found. Check the server address.",
   "errorServer": "Server error: {statusCode}. Please try again later.",
-  "errorBadResponse": "Unable to process the server response. Please try again."
+  "errorBadResponse": "Unable to process the server response. Please try again.",
+  "cacheBanner": "No connection to the server. Showing saved data",
+  "actionOpenFavorites": "Favorites",
+  "actionAddFavorite": "Add to favorites",
+  "actionRemoveFavorite": "Remove from favorites",
+  "favoritesEmpty": "No favorites yet. Tap the star on an article page",
+  "favoritesSaveFailed": "Unable to save favorites. Please try again.",
+  "actionExportFavorites": "Export favorites",
+  "exportSavedTo": "File saved: {path}",
+  "exportDownloaded": "File handed to the browser for download",
+  "exportNotSupported": "File export is unavailable on this platform",
+  "exportFailed": "Unable to export the file: {reason}",
+  "selectRecordHint": "Select an article from the list"
 }
