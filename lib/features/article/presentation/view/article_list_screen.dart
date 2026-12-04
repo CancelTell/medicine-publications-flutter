@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:pubmed_catalog/common/navigation/app_router.dart';
 import 'package:pubmed_catalog/common/widgets/app_scaffold.dart';
 import 'package:pubmed_catalog/common/widgets/load_error_view.dart';
 import 'package:pubmed_catalog/features/article/presentation/bloc/list/article_list_cubit.dart';
@@ -22,6 +24,13 @@ class ArticleListScreen extends StatelessWidget {
     final cubit = context.read<ArticleListCubit>();
 
     return AppScaffold(
+      actions: [
+        IconButton(
+          onPressed: () => context.push(AppRoutes.favorites),
+          tooltip: AppLocalizations.of(context).actionOpenFavorites,
+          icon: const Icon(Icons.star),
+        ),
+      ],
       body: LayoutBuilder(
         builder: (context, constraints) {
           final side = math.max(

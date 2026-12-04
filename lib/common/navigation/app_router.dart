@@ -3,10 +3,13 @@ import 'package:go_router/go_router.dart';
 import 'package:pubmed_catalog/common/widgets/app_scaffold.dart';
 import 'package:pubmed_catalog/features/article/presentation/view/article_detail_screen.dart';
 import 'package:pubmed_catalog/features/article/presentation/view/article_list_screen.dart';
+import 'package:pubmed_catalog/features/article/presentation/view/favorites_screen.dart';
 import 'package:pubmed_catalog/l10n/app_localizations.dart';
 
 abstract final class AppRoutes {
   static const String list = '/';
+  static const String favorites = '/favorites';
+
   static String detail(int pmid) => '/article/$pmid';
 }
 
@@ -15,6 +18,7 @@ abstract final class AppRouter {
 
   static GoRouter _create() {
     GoRouter.optionURLReflectsImperativeAPIs = true;
+
     return GoRouter(
       initialLocation: AppRoutes.list,
       routes: [
@@ -23,12 +27,17 @@ abstract final class AppRouter {
           builder: (context, state) => const ArticleListScreen(),
           routes: [
             GoRoute(
+              path: 'favorites',
+              builder: (context, state) => const FavoritesScreen(),
+            ),
+            GoRoute(
               path: 'article/:id',
               builder: (context, state) {
                 final pmid = int.tryParse(state.pathParameters['id']!);
+
                 return pmid == null
                     ? const _NotFoundScreen()
-                    : ArticleDetailScreen(pmid: pmid);
+                    : ArticleDetailScreen(key: ValueKey(pmid), pmid: pmid);
               },
             ),
           ],

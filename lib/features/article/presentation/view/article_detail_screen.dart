@@ -11,6 +11,7 @@ import 'package:pubmed_catalog/features/article/presentation/utils/article_forma
 import 'package:pubmed_catalog/features/article/presentation/view/widgets/article_card.dart';
 import 'package:pubmed_catalog/features/article/presentation/view/widgets/article_cover.dart';
 import 'package:pubmed_catalog/features/article/presentation/view/widgets/article_facts.dart';
+import 'package:pubmed_catalog/features/article/presentation/view/widgets/favorite_button.dart';
 import 'package:pubmed_catalog/features/article/presentation/view/widgets/section.dart';
 import 'package:pubmed_catalog/features/article/presentation/view/widgets/type_chip.dart';
 import 'package:pubmed_catalog/l10n/app_localizations.dart';
@@ -27,6 +28,16 @@ class ArticleDetailScreen extends StatelessWidget {
           ArticleDetailBloc(context.read<IArticleRepository>())
             ..add(ArticleDetailOpened(pmid)),
       child: AppScaffold(
+        actions: [
+          BlocBuilder<ArticleDetailBloc, ArticleDetailState>(
+            builder: (context, state) => switch (state) {
+              ArticleDetailLoaded(:final article) => FavoriteButton(
+                article: article,
+              ),
+              _ => const SizedBox.shrink(),
+            },
+          ),
+        ],
         body: BlocBuilder<ArticleDetailBloc, ArticleDetailState>(
           builder: (context, state) => switch (state) {
             ArticleDetailLoading() => const Center(

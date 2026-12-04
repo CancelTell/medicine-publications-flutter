@@ -10,7 +10,10 @@ import 'package:pubmed_catalog/features/article/data/api/article_api.dart';
 import 'package:pubmed_catalog/features/article/data/article_repository.dart';
 import 'package:pubmed_catalog/features/article/data/data_sources/local_article_data_source.dart';
 import 'package:pubmed_catalog/features/article/data/data_sources/network_article_data_source.dart';
+import 'package:pubmed_catalog/features/article/data/favorites_repository.dart';
 import 'package:pubmed_catalog/features/article/domain/i_article_repository.dart';
+import 'package:pubmed_catalog/features/article/domain/i_favorites_repository.dart';
+import 'package:pubmed_catalog/features/article/presentation/bloc/favorites/favorites_cubit.dart';
 import 'package:pubmed_catalog/features/article/presentation/bloc/list/article_list_cubit.dart';
 import 'package:pubmed_catalog/l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -32,12 +35,19 @@ class App extends StatelessWidget {
             local,
           ),
         ),
+        RepositoryProvider<IFavoritesRepository>(
+          create: (_) => FavoritesRepository(local),
+        ),
       ],
       child: MultiBlocProvider(
         providers: [
           BlocProvider(
             create: (context) =>
                 ArticleListCubit(context.read<IArticleRepository>())..load(),
+          ),
+          BlocProvider(
+            create: (context) =>
+                FavoritesCubit(context.read<IFavoritesRepository>())..load(),
           ),
           BlocProvider(create: (_) => ThemeCubit(settings)),
           BlocProvider(create: (_) => LocaleCubit(settings)),
