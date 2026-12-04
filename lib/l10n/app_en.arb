@@ -39,5 +39,6 @@
   "exportSavedTo": "File saved: {path}",
   "exportDownloaded": "File handed to the browser for download",
   "exportNotSupported": "File export is unavailable on this platform",
-  "exportFailed": "Unable to export the file: {reason}"
+  "exportFailed": "Unable to export the file: {reason}",
+  "selectRecordHint": "Select an article from the list"
 }

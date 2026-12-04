@@ -158,7 +158,12 @@ class _ArticleListState extends State<_ArticleList> {
             separatorBuilder: (_, _) => const SizedBox(height: 12),
             itemBuilder: (context, index) {
               if (index < state.articles.length) {
-                return ArticleCard(article: state.articles[index]);
+                final article = state.articles[index];
+
+                return ArticleCard(
+                  article: article,
+                  onTap: () => context.go(AppRoutes.detail(article.pmid)),
+                );
               }
 
               return _PaginationFooter(state: state);

@@ -129,5 +129,6 @@
         "type": "String"
       }
     }
-  }
+  },
+  "selectRecordHint": "Выберите статью в списке"
 }

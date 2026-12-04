@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:pubmed_catalog/common/layout/adaptive_shell.dart';
 import 'package:pubmed_catalog/common/widgets/app_scaffold.dart';
 import 'package:pubmed_catalog/features/article/presentation/view/article_detail_screen.dart';
-import 'package:pubmed_catalog/features/article/presentation/view/article_list_screen.dart';
+import 'package:pubmed_catalog/features/article/presentation/view/article_home_screen.dart';
 import 'package:pubmed_catalog/features/article/presentation/view/favorites_screen.dart';
 import 'package:pubmed_catalog/l10n/app_localizations.dart';
 
@@ -22,23 +23,28 @@ abstract final class AppRouter {
     return GoRouter(
       initialLocation: AppRoutes.list,
       routes: [
-        GoRoute(
-          path: AppRoutes.list,
-          builder: (context, state) => const ArticleListScreen(),
+        ShellRoute(
+          builder: (context, state, child) => AdaptiveShell(child: child),
           routes: [
             GoRoute(
-              path: 'favorites',
-              builder: (context, state) => const FavoritesScreen(),
-            ),
-            GoRoute(
-              path: 'article/:id',
-              builder: (context, state) {
-                final pmid = int.tryParse(state.pathParameters['id']!);
+              path: AppRoutes.list,
+              builder: (context, state) => const ArticleHomeScreen(),
+              routes: [
+                GoRoute(
+                  path: 'favorites',
+                  builder: (context, state) => const FavoritesScreen(),
+                ),
+                GoRoute(
+                  path: 'article/:id',
+                  builder: (context, state) {
+                    final pmid = int.tryParse(state.pathParameters['id']!);
 
-                return pmid == null
-                    ? const _NotFoundScreen()
-                    : ArticleDetailScreen(key: ValueKey(pmid), pmid: pmid);
-              },
+                    return pmid == null
+                        ? const _NotFoundScreen()
+                        : ArticleDetailScreen(key: ValueKey(pmid), pmid: pmid);
+                  },
+                ),
+              ],
             ),
           ],
         ),
