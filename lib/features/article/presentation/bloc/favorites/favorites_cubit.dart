@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:pubmed_catalog/common/platform/export_result.dart';
 import 'package:pubmed_catalog/features/article/domain/article_model.dart';
 import 'package:pubmed_catalog/features/article/domain/i_favorites_repository.dart';
 
@@ -50,5 +51,16 @@ class FavoritesCubit extends Cubit<List<ArticleModel>> {
     if (isClosed) return;
 
     emit(List<ArticleModel>.unmodifiable(next));
+  }
+
+  Future<ExportResult> export() async {
+    try {
+      await load();
+      await _pending;
+
+      return await _repository.export(state);
+    } on Object catch (error) {
+      return ExportFailed(error.toString());
+    }
   }
 }

@@ -34,5 +34,10 @@
   "actionAddFavorite": "Add to favorites",
   "actionRemoveFavorite": "Remove from favorites",
   "favoritesEmpty": "No favorites yet. Tap the star on an article page",
-  "favoritesSaveFailed": "Unable to save favorites. Please try again."
+  "favoritesSaveFailed": "Unable to save favorites. Please try again.",
+  "actionExportFavorites": "Export favorites",
+  "exportSavedTo": "File saved: {path}",
+  "exportDownloaded": "File handed to the browser for download",
+  "exportNotSupported": "File export is unavailable on this platform",
+  "exportFailed": "Unable to export the file: {reason}"
 }
