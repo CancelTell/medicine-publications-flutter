@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pubmed_catalog/common/network/load_exception.dart';
 import 'package:pubmed_catalog/features/article/domain/article_model.dart';
+import 'package:pubmed_catalog/features/article/domain/article_page_model.dart';
 import 'package:pubmed_catalog/features/article/domain/i_article_repository.dart';
 import 'package:pubmed_catalog/features/article/presentation/bloc/list/article_list_state.dart';
 
@@ -52,15 +53,21 @@ class ArticleListCubit extends Cubit<ArticleListState> {
 
   Future<void> _fetch(String query, int requestId) async {
     try {
-      final articles = query.isEmpty
-          ? await _repository.getArticles(offset: 0, limit: _pageSize)
-          : await _repository.searchArticles(query);
+      final ArticlePageModel page;
+
+      if (query.isEmpty) {
+        page = await _repository.getArticles(offset: 0, limit: _pageSize);
+      } else {
+        final found = await _repository.searchArticles(query);
+
+        page = ArticlePageModel(items: found, fromCache: false);
+      }
 
       if (!_isCurrent(requestId)) return;
 
-      _nextOffset = articles.length;
+      _nextOffset = page.items.length;
 
-      if (articles.isEmpty && query.isNotEmpty) {
+      if (page.items.isEmpty && query.isNotEmpty) {
         emit(ArticleListNotFound(query: query));
         return;
       }
@@ -68,8 +75,9 @@ class ArticleListCubit extends Cubit<ArticleListState> {
       emit(
         ArticleListLoaded(
           query: query,
-          articles: _withoutDuplicates(articles),
-          hasMore: query.isEmpty && articles.length == _pageSize,
+          articles: _withoutDuplicates(page.items),
+          hasMore: query.isEmpty && page.items.length == _pageSize,
+          fromCache: page.fromCache,
         ),
       );
     } on LoadException catch (error) {
@@ -101,6 +109,7 @@ class ArticleListCubit extends Cubit<ArticleListState> {
         articles: current.articles,
         hasMore: current.hasMore,
         isLoadingMore: true,
+        fromCache: current.fromCache,
       ),
     );
 
@@ -112,13 +121,14 @@ class ArticleListCubit extends Cubit<ArticleListState> {
 
       if (!_isCurrent(requestId)) return;
 
-      _nextOffset = offset + next.length;
+      _nextOffset = offset + next.items.length;
 
       emit(
         ArticleListLoaded(
           query: current.query,
-          articles: _withoutDuplicates([...current.articles, ...next]),
-          hasMore: next.length == _pageSize,
+          articles: _withoutDuplicates([...current.articles, ...next.items]),
+          hasMore: next.items.length == _pageSize,
+          fromCache: current.fromCache || next.fromCache,
         ),
       );
     } on LoadException catch (error) {
@@ -130,6 +140,7 @@ class ArticleListCubit extends Cubit<ArticleListState> {
           articles: current.articles,
           hasMore: current.hasMore,
           loadMoreError: error,
+          fromCache: current.fromCache,
         ),
       );
     }

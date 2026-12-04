@@ -8,10 +8,12 @@ import 'package:pubmed_catalog/common/theme/app_theme.dart';
 import 'package:pubmed_catalog/common/theme/theme_cubit.dart';
 import 'package:pubmed_catalog/features/article/data/api/article_api.dart';
 import 'package:pubmed_catalog/features/article/data/article_repository.dart';
+import 'package:pubmed_catalog/features/article/data/data_sources/local_article_data_source.dart';
 import 'package:pubmed_catalog/features/article/data/data_sources/network_article_data_source.dart';
 import 'package:pubmed_catalog/features/article/domain/i_article_repository.dart';
 import 'package:pubmed_catalog/features/article/presentation/bloc/list/article_list_cubit.dart';
 import 'package:pubmed_catalog/l10n/app_localizations.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class App extends StatelessWidget {
   const App({super.key, required this.settings});
@@ -20,11 +22,14 @@ class App extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final local = LocalArticleDataSource(SharedPreferencesAsync());
+
     return MultiRepositoryProvider(
       providers: [
         RepositoryProvider<IArticleRepository>(
           create: (_) => ArticleRepository(
             NetworkArticleDataSource(ArticleApi(DioClient.create())),
+            local,
           ),
         ),
       ],

@@ -7,6 +7,7 @@ import 'package:pubmed_catalog/common/widgets/load_error_view.dart';
 import 'package:pubmed_catalog/features/article/presentation/bloc/list/article_list_cubit.dart';
 import 'package:pubmed_catalog/features/article/presentation/bloc/list/article_list_state.dart';
 import 'package:pubmed_catalog/features/article/presentation/view/widgets/article_card.dart';
+import 'package:pubmed_catalog/features/article/presentation/view/widgets/cache_banner.dart';
 import 'package:pubmed_catalog/features/article/presentation/view/widgets/nothing_found.dart';
 import 'package:pubmed_catalog/features/article/presentation/view/widgets/search_field.dart';
 import 'package:pubmed_catalog/l10n/app_localizations.dart';
@@ -36,6 +37,12 @@ class ArticleListScreen extends StatelessWidget {
                   initialQuery: cubit.state.query,
                   onChanged: cubit.search,
                 ),
+              ),
+              BlocSelector<ArticleListCubit, ArticleListState, bool>(
+                selector: (state) =>
+                    state is ArticleListLoaded && state.fromCache,
+                builder: (context, fromCache) =>
+                    fromCache ? const CacheBanner() : const SizedBox.shrink(),
               ),
               Expanded(
                 child: BlocBuilder<ArticleListCubit, ArticleListState>(

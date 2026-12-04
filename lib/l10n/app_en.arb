@@ -28,5 +28,6 @@
   "errorTimeout": "The server did not respond in time. Please try again.",
   "errorNotFound": "The requested resource was not found. Check the server address.",
   "errorServer": "Server error: {statusCode}. Please try again later.",
-  "errorBadResponse": "Unable to process the server response. Please try again."
+  "errorBadResponse": "Unable to process the server response. Please try again.",
+  "cacheBanner": "No connection to the server. Showing saved data"
 }
