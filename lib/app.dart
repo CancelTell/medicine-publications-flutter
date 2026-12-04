@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pubmed_catalog/common/localization/locale_cubit.dart';
 import 'package:pubmed_catalog/common/navigation/app_router.dart';
 import 'package:pubmed_catalog/common/network/dio_client.dart';
+import 'package:pubmed_catalog/common/settings/settings_storage.dart';
 import 'package:pubmed_catalog/common/theme/app_theme.dart';
 import 'package:pubmed_catalog/common/theme/theme_cubit.dart';
 import 'package:pubmed_catalog/features/article/data/api/article_api.dart';
@@ -13,7 +14,9 @@ import 'package:pubmed_catalog/features/article/presentation/bloc/list/article_l
 import 'package:pubmed_catalog/l10n/app_localizations.dart';
 
 class App extends StatelessWidget {
-  const App({super.key});
+  const App({super.key, required this.settings});
+
+  final SettingsStorage settings;
 
   @override
   Widget build(BuildContext context) {
@@ -31,8 +34,8 @@ class App extends StatelessWidget {
             create: (context) =>
                 ArticleListCubit(context.read<IArticleRepository>())..load(),
           ),
-          BlocProvider(create: (_) => ThemeCubit()),
-          BlocProvider(create: (_) => LocaleCubit()),
+          BlocProvider(create: (_) => ThemeCubit(settings)),
+          BlocProvider(create: (_) => LocaleCubit(settings)),
         ],
         child: BlocBuilder<ThemeCubit, ThemeMode>(
           builder: (context, themeMode) => BlocBuilder<LocaleCubit, Locale>(
